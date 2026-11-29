@@ -1011,7 +1011,8 @@ def download_and_launch_update(download_url, latest_version):
                 )
             root.after(0, show_cancelled)
 
-        except Exception:
+        except Exception as error:
+            error_details = "{}: {}".format(type(error).__name__, error)
             try:
                 if os.path.exists(installer_path):
                     os.remove(installer_path)
@@ -1021,7 +1022,8 @@ def download_and_launch_update(download_url, latest_version):
             def show_download_error():
                 messagebox.showerror(
                     "Download Error",
-                    "Unable to download the update. The incomplete file was deleted."
+                    "Unable to download the update. The incomplete file was deleted.\n\n"
+                    "Details: " + error_details
                 )
                 home_screen()
             root.after(0, show_download_error)

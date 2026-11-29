@@ -80,6 +80,17 @@ WHITE = "#FFFFFF"
 MUTED = "#AAB6C8"
 
 root = tk.Tk()
+
+# Application window icon. Keep riad.ico beside the bundled application
+# resources (PyInstaller: --add-data "riad.ico;.").
+try:
+    app_icon_path = resource_path("riad.ico")
+    if os.path.isfile(app_icon_path):
+        root.iconbitmap(default=app_icon_path)
+except Exception:
+    # The application should still start if the icon file is unavailable.
+    pass
+
 root.title("Riad Belkacemi For AI")
 root.geometry(WINDOWED_GEOMETRY)
 root.resizable(False, False)
